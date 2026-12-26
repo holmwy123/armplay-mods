@@ -8,8 +8,9 @@ All in-game credits in the packs are kept as they are.
 
 - Mario Kart Midnight (v1.5 beta): https://mkwiiki.org/wiki/Mario_Kart_Midnight
 - Mario Kart Midnight 2 (v1.2): https://mkwiiki.org/wiki/Mario_Kart_Midnight_2
-- Mario Kart Midnight: Honorable Mentions (Midnight 2 Honorable Mentions v10): https://mkwiiki.org/wiki/Mario_Kart_Midnight:_Honorable_Mentions
-- Mario Kart Midnight 2 Music Pack: https://gamebanana.com/mods/700297
+- Mario Kart Midnight: Honorable Mentions: https://mkwiiki.org/wiki/Mario_Kart_Midnight:_Honorable_Mentions (not hosted here yet)
+- Mario Kart Midnight 2: Honorable Mentions (v10): https://mkwiiki.org/wiki/Mario_Kart_Midnight_2:_Honorable_Mentions
+- Midnight 2 Music Pack: https://mkwiiki.org/wiki/Midnight_2_Music_Pack
 
 ### Music credits
 
