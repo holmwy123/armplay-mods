@@ -1,0 +1,42 @@
+# Puts Mayro's Mario Kart Midnight packs (unchanged) in this repository's "midnight-packs" release, from the owner's Google Drive
+# copies. Each zip is checked against its MD5 first. The two large packs are split in two (GitHub's 2 GiB limit per release file);
+# part1 + part2 joined in order is the original zip. Runs when this file changes, or by hand (Actions > Run workflow).
+name: Publish Midnight packs
+on:
+  push:
+    paths: [".github/workflows/publish-midnight.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: midnight-packs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download from Google Drive and check
+        run: |
+          pip install --quiet gdown
+          mkdir -p out && cd out
+          get() { # id name md5
+            for try in 1 2 3; do
+              gdown --quiet "https://drive.google.com/uc?id=$1" -O "$2" && [ "$(md5sum < "$2" | cut -d' ' -f1)" = "$3" ] && { echo "$2 ok"; return 0; }
+              echo "$2: try $try failed"; rm -f "$2"; sleep 20
+            done
+            return 1
+          }
+          get 1cAGNCSPnE39ddMSWyCIFW1bv8j1QwXix mario-kart-midnight-1.5.zip dd690a53a518d365cb457998b3fca419
+          split -b 1520000000 -d -a 1 --numeric-suffixes=1 mario-kart-midnight-1.5.zip mario-kart-midnight-1.5.zip.part && rm mario-kart-midnight-1.5.zip
+          get 1QcaKetiQxwuWIGCSVWgEy-ylo5ZYOIOA mario-kart-midnight-2-1.2.zip 429360197703af90c1f497bdc9f14a9a
+          split -b 1520000000 -d -a 1 --numeric-suffixes=1 mario-kart-midnight-2-1.2.zip mario-kart-midnight-2-1.2.zip.part && rm mario-kart-midnight-2-1.2.zip
+          get 19jRP6JJLzSbTWHFYMRm3blpS4b3g_lOZ mario-kart-midnight-2-hm-v10.zip 9d8b8f4bd25c67b620c50de6a4c6658f
+          get 1_hYN06oKwOromKPJugXAHm2xgmkFol7R mario-kart-midnight-2-music-pack.zip cd029880a285005bf4a8e432099d9217
+          ls -l
+          md5sum * | tee ../md5-parts.txt
+      - name: Release
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Mario Kart Midnight packs" --notes "Mayro's Mario Kart Midnight packs, unchanged, hosted with his permission for the ArmPlay app. Credits and the wiki pages with the music credits are in the README. The two large packs are split in two (GitHub's 2 GiB file limit): join part1 and part2 in order to get the original zip; the original zips' MD5s are in the README."
+          cd out && gh release upload "$TAG" * --clobber
