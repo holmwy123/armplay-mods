@@ -1,5 +1,5 @@
 <wiidisc version="1">
-	<!-- ArmPlay Tanks mod for Wii Play (US, RHAE01). Public copy: the original-instruction checks are left out (they are bytes of the game). -->
+	<!-- ArmPlay Tanks mod for Wii Play (US, RHAE01). Each memory patch only applies if the original instruction is there. -->
 	<id game="RHAE" />
 	<options>
 		<section name="ArmPlay Tanks">
@@ -59,9 +59,9 @@
 	<!-- 4 players in 2-player mode (test build): 4 tanks and 4 cursors made and active; cursor +0x5C = look (P1/P2), +0x7C = real index; tanks 3 and 4 placed one tank-length from each start toward the other (which pairs with P1 is random) by code at 80002800 (both start paths); game over only when all player tanks are out (8025CD38 rewritten); P3/P4 use new player tank models tnk_tank_3p (green) / tnk_tank_4p (yellow) and green/yellow cursors (Tnk_cursor_3p/4p) from the replaced common.carc (ArmPlayTanks/common.carc, built locally from your own disc; code at 80002900, 80002A00-80002A77); P3 on P1's side, P4 on P2's (+0x70, 8025A694) -->
 	<patch id="tanks_4p">
 		<memory offset="0x802566B4" value="38800004" />
-		<memory offset="0x8025D9E0" value="38000004" />
+		<memory offset="0x8025D9E0" value="4BDA5329" />
 		<memory offset="0x802566E8" value="38800004" />
-		<memory offset="0x8025E030" value="38000004" />
+		<memory offset="0x8025E030" value="4BDA4CD9" />
 		<memory offset="0x8025E208" value="548507FE" />
 		<memory offset="0x8025E218" value="90A3005C" />
 		<memory offset="0x8025E21C" value="9083007C" />
@@ -112,7 +112,8 @@
 		<memory offset="0x8026CF4C" value="4BD95D78" />
 		<memory offset="0x8018BEE4" value="38600070" />
 		<memory offset="0x8018BF00" value="38E00004" />
-		<memory offset="0x80002D00" value="388400012C0400024C820020388000044E800020" />
+		<memory offset="0x801D65C4" value="38000001" />
+		<memory offset="0x80002D00" value="388400014E800020806D99F0800300082C0000024C800020380000024E800020" />
 		<memory offset="0x801CCD50" value="4BE35FB1" />
 		<memory offset="0x801CC608" value="806D99F0809D0054800300083884000160000000" />
 		<memory offset="0x801CCB6C" value="806D99F0809F0054800300083884000160000000" />
@@ -243,6 +244,6 @@
 	</patch>
 	<!-- test: Test: every player uses Wii Remote 1 -->
 	<patch id="tanks_test_onepad">
-		<memory offset="0x800A6F2C" value="38000000" />
+		<memory offset="0x800A6F2C" value="57E0103A" />
 	</patch>
 </wiidisc>
