@@ -1,22 +1,24 @@
 <wiidisc version="1">
-	<!-- ArmPlay Tanks mod for Wii Play (US, RHAE01). Each memory patch only applies if the original instruction is there. -->
+	<!-- ArmPlay 4 Players: Wii Play (US, RHAE01) for 4 players (the hub, Tanks; more games to come), plus Tanks extras. Each memory patch only applies if the original instruction is there. -->
 	<id game="RHAE" />
 	<options>
-		<section name="ArmPlay Tanks">
+		<section name="4 Players">
+			<option name="4 players">
+				<choice name="Enabled"><patch id="tanks_4p" /></choice>
+			</option>
+		</section>
+		<section name="Tanks">
 			<option name="2 players: all 100 missions">
 				<choice name="Enabled"><patch id="tanks_2p_100" /></choice>
 			</option>
 			<option name="1 player: 100 missions without gold">
 				<choice name="Enabled"><patch id="tanks_1p_100" /></choice>
 			</option>
-			<option name="4 players (test)">
-				<choice name="Enabled"><patch id="tanks_4p" /></choice>
-			</option>
 			<option name="Turn off friendly fire (4 players)">
 				<choice name="Yes"><patch id="tanks_ff_off" /></choice>
 			</option>
 		</section>
-		<section name="ArmPlay Tanks loadout">
+		<section name="Tanks loadout">
 			<option name="Player shells at once (normal 5)">
 				<choice name="1"><patch id="tanks_lo0_0" /></choice>
 				<choice name="2"><patch id="tanks_lo0_1" /></choice>
@@ -42,7 +44,7 @@
 				<choice name="4"><patch id="tanks_lo4_1" /></choice>
 			</option>
 		</section>
-		<section name="ArmPlay Tanks test">
+		<section name="4 Players test">
 			<option name="Test: every player uses Wii Remote 1">
 				<choice name="Yes"><patch id="tanks_test_onepad" /></choice>
 			</option>
