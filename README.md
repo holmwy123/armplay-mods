@@ -20,7 +20,7 @@ The music in these packs is by many artists. Their credits are on each pack's wi
 
 ArmPlay's own mod for Tanks! in Wii Play: 4 players (P3 green, P4 yellow, with their own Miis, scores and Results), all 100 missions in 2-player mode, a friendly-fire switch and player loadouts (shells at once, bounces, shell speed, movement, mines). It's a Riivolution mod.
 
-The `tanks` release has `ArmPlayTanks.xml`, ArmPlay's code patches and options only. It holds no game files and no game code: the checks of the game's original instructions are left out. The mod also needs P3/P4 versions of two of the game's own files (`Common/RPTnkScene/common.carc` and `US/RPTnkScene/local.carc`: new tank colours, cursors, balloons and score panels). Those are made from your own disc and never hosted here: ArmPlay builds them on your phone from your Wii Play disc when you turn the mod on.
+`tanks/ArmPlayTanks.xml` in this repository (ArmPlay downloads it from here, so a new version is just a new commit; the `tanks` release holds an older copy) has, ArmPlay's code patches and options only. It holds no game files and no game code: the checks of the game's original instructions are left out. The mod also needs P3/P4 versions of two of the game's own files (`Common/RPTnkScene/common.carc` and `US/RPTnkScene/local.carc`: new tank colours, cursors, balloons and score panels). Those are made from your own disc and never hosted here: ArmPlay builds them on your phone from your Wii Play disc when you turn the mod on.
 
 ## Files
 
